@@ -262,8 +262,8 @@ except Exception as e:
 
 # Training summary
 print("\n\nTraining Summary:")
-print(f"  Epochs trained: {len(model.history['train_loss_epoch'])}")
-print(f"  Final training loss: {model.history['train_loss_epoch'].values[-1][0]:.2f}")
+print(f"  Epochs trained: {len(model.history['train_loss'])}")
+print(f"  Final training loss: {model.history['train_loss'].values[-1][0]:.2f}")
 if 'validation_loss' in model.history:
     print(f"  Final validation loss: {model.history['validation_loss'].values[-1][0]:.2f}")
 ```

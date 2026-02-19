@@ -210,9 +210,10 @@ try:
         ax = axes[idx // 2, idx % 2]
         
         try:
-            if 'cell_type' in lfc_data.dims:
-                lfc_vals = lfc_data.sel(cell_type=ct).values.flatten()
-                pde_vals = pde_data.sel(cell_type=ct).values.flatten()
+            ct_dim = 'cell_type_name' if 'cell_type_name' in lfc_data.dims else 'cell_type'
+            if ct_dim in lfc_data.dims:
+                lfc_vals = lfc_data.sel({ct_dim: ct}).values.flatten()
+                pde_vals = pde_data.sel({ct_dim: ct}).values.flatten()
             else:
                 lfc_vals = lfc_data.values.flatten()[:len(genes)]
                 pde_vals = pde_data.values.flatten()[:len(genes)]
@@ -300,9 +301,10 @@ print("=" * 60)
 
 for ct in ['Ventricular_Cardiomyocyte', 'Endothelial', 'Fibroblast', 'Myeloid']:
     try:
-        if 'cell_type' in lfc_data.dims:
-            lfc_vals = lfc_data.sel(cell_type=ct).values.flatten()
-            pde_vals = pde_data.sel(cell_type=ct).values.flatten()
+        ct_dim = 'cell_type_name' if 'cell_type_name' in lfc_data.dims else 'cell_type'
+        if ct_dim in lfc_data.dims:
+            lfc_vals = lfc_data.sel({ct_dim: ct}).values.flatten()
+            pde_vals = pde_data.sel({ct_dim: ct}).values.flatten()
         else:
             lfc_vals = lfc_data.values.flatten()[:len(genes)]
             pde_vals = pde_data.values.flatten()[:len(genes)]

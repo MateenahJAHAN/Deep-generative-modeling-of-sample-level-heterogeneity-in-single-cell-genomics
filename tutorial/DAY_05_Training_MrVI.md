@@ -163,7 +163,7 @@ model.train(
 )
 
 print("\n  Training complete!")
-print(f"  Epochs trained: {len(model.history['train_loss_epoch'])}")
+print(f"  Epochs trained: {len(model.history['train_loss'])}")
 ```
 
 ### What Happens During Training?
@@ -196,7 +196,7 @@ print("=" * 60)
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
 # Plot 1: Training loss over epochs
-train_loss = model.history['train_loss_epoch']['train_loss_epoch'].values
+train_loss = model.history['train_loss']['train_loss'].values
 val_loss = model.history['validation_loss']['validation_loss'].values
 
 # Align lengths (validation may have fewer entries)

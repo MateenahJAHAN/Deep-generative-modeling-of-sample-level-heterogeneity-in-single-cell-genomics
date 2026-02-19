@@ -67,12 +67,12 @@ model.train(
     early_stopping=True,
     train_size=0.9,
 )
-epochs = len(model.history['train_loss_epoch'])
+epochs = len(model.history['train_loss'])
 print(f"Training complete! Epochs: {epochs}")
 
 # Plot training curves
 fig, ax = plt.subplots(1, 1, figsize=(10, 6))
-train_loss = model.history['train_loss_epoch']['train_loss_epoch'].values
+train_loss = model.history['train_loss']['train_loss'].values
 val_loss = model.history['validation_loss']['validation_loss'].values
 ax.plot(range(1, len(train_loss)+1), train_loss, 'b-', label='Training', linewidth=2)
 ax.plot(range(1, len(val_loss)+1), val_loss, 'r-', label='Validation', linewidth=2)

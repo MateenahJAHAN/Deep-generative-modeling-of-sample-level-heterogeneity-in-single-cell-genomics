@@ -135,9 +135,10 @@ fig, axes = plt.subplots(2, 3, figsize=(24, 16))
 
 for idx, ct in enumerate(top_cell_types):
     ax = axes[idx // 3, idx % 3]
+    ct_dim = 'cell_type_name' if 'cell_type_name' in dist_data.dims else 'cell_type'
     try:
-        if 'cell_type' in dist_data.dims:
-            ct_dist = dist_data.sel(cell_type=ct).values
+        if ct_dim in dist_data.dims:
+            ct_dist = dist_data.sel({ct_dim: ct}).values
         else:
             ct_dist = dist_data.values
         
@@ -147,16 +148,16 @@ for idx, ct in enumerate(top_cell_types):
         
         samples = dist_data.coords['sample_x'].values if 'sample_x' in dist_data.coords else []
         
+        ct_dim = 'cell_type_name' if 'cell_type_name' in dist_data.dims else 'cell_type'
         if len(samples) > 0:
             for i, d1 in enumerate(donors):
                 for j, d2 in enumerate(donors):
                     s1_mask = [s for s in samples if sample_to_donor.get(s) == d1]
                     s2_mask = [s for s in samples if sample_to_donor.get(s) == d2]
                     if len(s1_mask) > 0 and len(s2_mask) > 0:
-                        if 'cell_type' in dist_data.dims:
-                            vals = dist_data.sel(cell_type=ct, sample_x=s1_mask, sample_y=s2_mask).values
-                        else:
-                            vals = dist_data.sel(sample_x=s1_mask, sample_y=s2_mask).values
+                        vals = dist_data.sel(
+                            {ct_dim: ct, 'sample_x': s1_mask, 'sample_y': s2_mask}
+                        ).values
                         donor_dist[i, j] = np.nanmean(vals)
         
             im = ax.imshow(donor_dist, cmap='viridis', aspect='auto')
@@ -272,10 +273,9 @@ if len(samples) > 0:
             s2_mask = [s for s in samples if sample_to_donor.get(s) == d2]
             if len(s1_mask) > 0 and len(s2_mask) > 0:
                 try:
-                    if 'cell_type' in dist_data.dims:
-                        vals = dist_data.sel(cell_type=ct, sample_x=s1_mask, sample_y=s2_mask).values
-                    else:
-                        vals = dist_data.sel(sample_x=s1_mask, sample_y=s2_mask).values
+                    vals = dist_data.sel(
+                        {ct_dim: ct, 'sample_x': s1_mask, 'sample_y': s2_mask}
+                    ).values
                     donor_dist[i, j] = np.nanmean(vals)
                 except:
                     pass
@@ -364,10 +364,9 @@ for ct in cell_types_to_compare:
             s2_mask = [s for s in samples if sample_to_donor.get(s) == d2]
             if len(s1_mask) > 0 and len(s2_mask) > 0:
                 try:
-                    if 'cell_type' in dist_data.dims:
-                        vals = dist_data.sel(cell_type=ct, sample_x=s1_mask, sample_y=s2_mask).values
-                    else:
-                        vals = dist_data.sel(sample_x=s1_mask, sample_y=s2_mask).values
+                    vals = dist_data.sel(
+                        {ct_dim: ct, 'sample_x': s1_mask, 'sample_y': s2_mask}
+                    ).values
                     dist_matrix[i, j] = np.nanmean(vals)
                 except:
                     pass

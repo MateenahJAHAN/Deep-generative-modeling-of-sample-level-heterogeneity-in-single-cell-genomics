@@ -54,16 +54,14 @@ samples = dist_data.coords['sample_x'].values if 'sample_x' in dist_data.coords 
 def get_donor_distance_matrix(ct):
     """Average sample distances to donor level for a given cell type."""
     mat = np.zeros((len(donors), len(donors)))
+    ct_dim = 'cell_type_name' if 'cell_type_name' in dist_data.dims else 'cell_type'
     for i, d1 in enumerate(donors):
         for j, d2 in enumerate(donors):
             s1 = [s for s in samples if sample_to_donor.get(s) == d1]
             s2 = [s for s in samples if sample_to_donor.get(s) == d2]
             if s1 and s2:
                 try:
-                    if 'cell_type' in dist_data.dims:
-                        vals = dist_data.sel(cell_type=ct, sample_x=s1, sample_y=s2).values
-                    else:
-                        vals = dist_data.sel(sample_x=s1, sample_y=s2).values
+                    vals = dist_data.sel({ct_dim: ct, 'sample_x': s1, 'sample_y': s2}).values
                     mat[i, j] = np.nanmean(vals)
                 except:
                     pass
