@@ -1,0 +1,10 @@
+/.venv/
+/data/
+/results/
+/reference/
+/paper.pdf
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store

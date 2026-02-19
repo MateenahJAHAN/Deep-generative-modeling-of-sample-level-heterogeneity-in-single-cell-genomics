@@ -1,0 +1,11 @@
+anndata
+matplotlib
+numpy
+pandas
+pymde
+scanpy
+scikit-misc
+scipy
+scvi-tools
+seaborn
+xarray
