@@ -14,6 +14,9 @@ You asked for:
 
 So this guide does exactly that.
 
+> Want to reproduce more of the full paper claims (COVID + IBD + sciplex)?
+> See: `docs/full_paper_reproduction_tutorial.md`
+
 ---
 
 ## 0) Which paper are we reproducing?

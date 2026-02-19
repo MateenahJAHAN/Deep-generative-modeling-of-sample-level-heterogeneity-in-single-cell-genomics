@@ -1,0 +1,12 @@
+{
+  "dataset_name": "covid_full_haniffa",
+  "input_h5ad": "data/raw/haniffa21.processed.h5ad",
+  "sample_key": "patient_id",
+  "batch_key": "Site",
+  "label_key": "initial_clustering",
+  "covariate_key": "Status",
+  "target_level": "Covid",
+  "n_top_genes": 10000,
+  "max_epochs": 400,
+  "batch_size": 1024
+}

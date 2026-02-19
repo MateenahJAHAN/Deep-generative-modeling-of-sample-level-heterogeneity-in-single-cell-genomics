@@ -1,0 +1,12 @@
+{
+  "dataset_name": "sciplex_default",
+  "input_h5ad": "data/raw/sciplex_from_paper.h5ad",
+  "sample_key": "product_dose",
+  "batch_key": "plate_oligo",
+  "label_key": "cell_type",
+  "molecule_key": "product_name",
+  "n_top_genes": 5000,
+  "max_epochs": 400,
+  "batch_size": 1024,
+  "n_groups": 8
+}

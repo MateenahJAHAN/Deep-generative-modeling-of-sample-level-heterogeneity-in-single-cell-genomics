@@ -1,0 +1,13 @@
+{
+  "dataset_name": "ibd_default",
+  "input_h5ad": "data/raw/ibd_scp1884.h5ad",
+  "sample_key": "biosample_id",
+  "batch_key": "Layer_Chem",
+  "label_key": "Celltype",
+  "covariate_key": "Type",
+  "target_level": "CD",
+  "n_top_genes": 10000,
+  "max_epochs": 400,
+  "batch_size": 1024,
+  "notes": "Adjust keys if your IBD file uses different column names."
+}

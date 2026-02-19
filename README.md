@@ -15,6 +15,9 @@ This repository explains the paper in very simple language so a beginner can und
 Main tutorial file:
 - `docs/day1_to_day10_mrvi_beginner_tutorial.md`
 
+Full-paper tutorial file (Phase 2):
+- `docs/full_paper_reproduction_tutorial.md`
+
 ## Method we are applying (what and why)
 We apply **MrVI** (Multi-resolution Variational Inference), a deep generative model.
 
@@ -88,6 +91,45 @@ When you run `python scripts/day01_environment_check.py`, these folders are crea
 | 8 | `scripts/day08_differential_expression.py` | `notebooks/day08_differential_expression.ipynb` | `results/de/day8_de_results.nc`, `results/figures/day8_de_effect_embedding.png`, `results/figures/day8_de_top_genes_heatmap.png` |
 | 9 | `scripts/day09_differential_abundance.py` | `notebooks/day09_differential_abundance.ipynb` | `results/da/day9_da_results.nc`, `results/figures/day9_da_effect_embedding.png` |
 | 10 | `scripts/day10_make_final_report.py` | `notebooks/day10_final_report.ipynb` | `results/report/day10_final_summary.md` |
+
+## Full-paper reproduction (Phase 2)
+
+This section targets the broader abstract-level claims (COVID + IBD + sciplex + claim checklist).
+
+### Scripts
+- `scripts/full_paper/01_download_phase2_data.py`
+- `scripts/full_paper/02_run_covid_full_workflow.py`
+- `scripts/full_paper/03_run_ibd_workflow.py`
+- `scripts/full_paper/04_run_sciplex_workflow.py`
+- `scripts/full_paper/05_cluster_sciplex_molecules.py`
+- `scripts/full_paper/06_generate_abstract_claim_checklist.py`
+
+### Config presets
+- `configs/full_paper/covid_full_haniffa.json`
+- `configs/full_paper/ibd_default.json`
+- `configs/full_paper/sciplex_default.json`
+
+### Notebooks
+- `notebooks/full_paper/01_download_phase2_data.ipynb`
+- `notebooks/full_paper/02_run_covid_full_workflow.ipynb`
+- `notebooks/full_paper/03_run_ibd_workflow.ipynb`
+- `notebooks/full_paper/04_run_sciplex_workflow.ipynb`
+- `notebooks/full_paper/05_generate_abstract_claim_checklist.ipynb`
+
+### Quick commands
+```bash
+python scripts/full_paper/01_download_phase2_data.py --download-covid-full --download-sciplex
+python scripts/full_paper/02_run_covid_full_workflow.py
+python scripts/full_paper/03_run_ibd_workflow.py
+python scripts/full_paper/04_run_sciplex_workflow.py --n-groups 8
+python scripts/full_paper/06_generate_abstract_claim_checklist.py
+```
+
+### Full-paper outputs root
+- `results/full_paper/covid/...`
+- `results/full_paper/ibd/...`
+- `results/full_paper/sciplex/...`
+- `results/full_paper/abstract_claim_checklist.md`
 
 ## Jupyter / VS Code notebooks (Day 1 to Day 10)
 Open these in VS Code or Jupyter and run cell-by-cell:
