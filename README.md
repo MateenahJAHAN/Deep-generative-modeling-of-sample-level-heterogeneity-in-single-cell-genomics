@@ -43,8 +43,23 @@ When you run `python scripts/day01_environment_check.py`, these folders are crea
 ## What is included in this repository
 - Day 1 to Day 10 beginner tutorial
 - Runnable day-wise scripts (`scripts/day01_...` to `scripts/day10_...`)
+- Runnable day-wise notebooks (`notebooks/day01_...` to `notebooks/day10_...`)
 - Dataset download script using paper-linked data sources
 - Final report script to check whether all outputs were generated
+
+## Jupyter / VS Code notebooks (Day 1 to Day 10)
+Open these in VS Code or Jupyter and run cell-by-cell:
+
+- `notebooks/day01_environment_check.ipynb`
+- `notebooks/day02_download_data.ipynb`
+- `notebooks/day03_preprocess_data.ipynb`
+- `notebooks/day04_inspect_design.ipynb`
+- `notebooks/day05_train_mrvi.ipynb`
+- `notebooks/day06_latent_and_embedding.ipynb`
+- `notebooks/day07_sample_distances.ipynb`
+- `notebooks/day08_differential_expression.ipynb`
+- `notebooks/day09_differential_abundance.ipynb`
+- `notebooks/day10_final_report.ipynb`
 
 ## Quick start
 ```bash

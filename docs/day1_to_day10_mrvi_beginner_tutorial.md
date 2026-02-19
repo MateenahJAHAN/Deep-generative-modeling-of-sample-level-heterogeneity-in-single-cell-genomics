@@ -58,6 +58,18 @@ Important:
 ## 2) Folder structure used in this repo
 
 ```
+notebooks/
+  day01_environment_check.ipynb
+  day02_download_data.ipynb
+  day03_preprocess_data.ipynb
+  day04_inspect_design.ipynb
+  day05_train_mrvi.ipynb
+  day06_latent_and_embedding.ipynb
+  day07_sample_distances.ipynb
+  day08_differential_expression.ipynb
+  day09_differential_abundance.ipynb
+  day10_final_report.ipynb
+
 scripts/
   install_dependencies.sh
   day01_environment_check.py
@@ -74,6 +86,10 @@ scripts/
 docs/
   day1_to_day10_mrvi_beginner_tutorial.md
 ```
+
+You can run either:
+- **scripts** from terminal, or
+- **notebooks** from VS Code/Jupyter.
 
 ---
 
